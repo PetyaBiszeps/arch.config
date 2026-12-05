@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if command -v yay >/dev/null 2>&1; then
-  echo "==> yay is already installed"
-  exit 0
-fi
-
 if (( EUID == 0 )); then
   echo "Error: run yay.sh as a regular user, not root." >&2
   exit 1
+fi
+
+if command -v yay >/dev/null 2>&1; then
+  echo "==> yay is already installed"
+  echo "==> configuring yay"
+  yay -Y --removemake --cleanafter --save
+  exit 0
 fi
 
 for bin in git makepkg; do
@@ -41,3 +43,6 @@ fi
 )
 
 echo "==> yay installed successfully"
+
+echo "==> configuring yay"
+yay -Y --removemake --cleanafter --save
