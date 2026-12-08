@@ -4,7 +4,7 @@ source = "wallpaper"
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = [
-  "gtk3", "gtk4", "ghostty"
+  "gtk3", "gtk4", "ghostty", "luciole"
 ]
 
 [bar.default]
@@ -65,8 +65,3 @@ scroll_down = "volume-down 1"
 
 [widget.control-center]
 enabled = false
-
-# Luciole template integration
-[theme.templates.user.luciole]
-input_path = "/usr/share/luciole/templates/colors.toml"
-output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"
